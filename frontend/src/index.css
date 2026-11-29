@@ -1,0 +1,32 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700&display=swap');
+@import "tailwindcss";
+
+:root {
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+  color: #202B3C;
+  background: #F7F8FA;
+
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  --navy: #142b4a;
+  --sidebar: #10243e;
+  --blue: #2563eb;
+  --blue-light: #3b82f6;
+  --page: #F7F8FA;
+  --text: #202B3C;
+  --muted: #64748b;
+  --border: #E5E7EB;
+  --green: #16a34a;
+  --amber: #d97706;
+  --red: #dc2626;
+  --info: #0284c7;
+  font-synthesis: none;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; min-height: 100vh; }
+button, input, select, textarea { font: inherit; }
+button { cursor: pointer; }
+a { color: inherit; }
+#root { min-height: 100vh; }
+::selection { color: #fff; background: #2563eb; }
