@@ -30,21 +30,29 @@ const app = express();
 
 app.use(helmet());
 
-const configuredClientUrl = new URL(
-    process.env.CLIENT_URL || "http://localhost:5173"
-);
-const allowedClientOrigins = new Set([configuredClientUrl.origin]);
-if (
-    process.env.NODE_ENV !== "production" &&
-    ["localhost", "127.0.0.1"].includes(configuredClientUrl.hostname)
-) {
-    const alternateHostname = configuredClientUrl.hostname === "localhost"
-        ? "127.0.0.1"
-        : "localhost";
-    const port = configuredClientUrl.port ? `:${configuredClientUrl.port}` : "";
-    allowedClientOrigins.add(
-        `${configuredClientUrl.protocol}//${alternateHostname}${port}`
-    );
+const rawClientUrls = (process.env.CLIENT_URL || "http://localhost:5173")
+    .split(",")
+    .map((url) => url.trim())
+    .filter(Boolean);
+
+const allowedClientOrigins = new Set();
+for (const rawUrl of rawClientUrls) {
+    try {
+        const parsed = new URL(rawUrl);
+        allowedClientOrigins.add(parsed.origin);
+        if (
+            process.env.NODE_ENV !== "production" &&
+            ["localhost", "127.0.0.1"].includes(parsed.hostname)
+        ) {
+            const alternateHostname = parsed.hostname === "localhost"
+                ? "127.0.0.1"
+                : "localhost";
+            const port = parsed.port ? `:${parsed.port}` : "";
+            allowedClientOrigins.add(`${parsed.protocol}//${alternateHostname}${port}`);
+        }
+    } catch {
+        // Ignore malformed URL entries
+    }
 }
 
 app.use(cors({
