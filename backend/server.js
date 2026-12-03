@@ -88,7 +88,7 @@ app.get("/api/health", (req, res) => {
 
 const apiLimiter = rateLimit({
     windowMs: 15 * 60 * 1000,
-    limit: process.env.NODE_ENV === "production" ? 300 : 1000,
+    limit: process.env.NODE_ENV === "production" ? 600 : 1000,
     standardHeaders: "draft-8",
     legacyHeaders: false,
     message: {
@@ -99,7 +99,8 @@ const apiLimiter = rateLimit({
 
 const authenticationLimiter = rateLimit({
     windowMs: 15 * 60 * 1000,
-    limit: 20,
+    limit: 50,
+    skipSuccessfulRequests: true,
     standardHeaders: "draft-8",
     legacyHeaders: false,
     message: {
