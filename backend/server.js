@@ -55,9 +55,15 @@ for (const rawUrl of rawClientUrls) {
     }
 }
 
+const isVercelProjectOrigin = (origin) =>
+    /^https:\/\/workforce-recruitment-management-[a-z0-9-]+\.vercel\.app$/i.test(origin);
+
+const isOriginAllowed = (origin) =>
+    !origin || allowedClientOrigins.has(origin) || isVercelProjectOrigin(origin);
+
 app.use(cors({
     origin(origin, callback) {
-        if (!origin || allowedClientOrigins.has(origin)) {
+        if (isOriginAllowed(origin)) {
             return callback(null, true);
         }
         return callback(null, false);
@@ -176,7 +182,7 @@ app.use((req,res) => {
 // Start server 
 const PORT = process.env.PORT || 5000;
 const httpServer = http.createServer(app);
-const io = initChatSocket(httpServer, allowedClientOrigins);
+const io = initChatSocket(httpServer, isOriginAllowed);
 app.set("io", io);
 
 const startServer = async() => {

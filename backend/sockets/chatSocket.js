@@ -31,11 +31,15 @@ const extractSocketToken = (socket) => {
     return extractCookieToken(socket.handshake.headers?.cookie);
 };
 
-export const initChatSocket = (httpServer, allowedClientOrigins) => {
+export const initChatSocket = (httpServer, originCheck) => {
+    const isAllowed = typeof originCheck === "function"
+        ? originCheck
+        : (origin) => !origin || originCheck.has(origin);
+
     const io = new Server(httpServer, {
         cors: {
             origin(origin, callback) {
-                if (!origin || allowedClientOrigins.has(origin)) {
+                if (isAllowed(origin)) {
                     return callback(null, true);
                 }
                 return callback(new Error("CORS origin not allowed"));
