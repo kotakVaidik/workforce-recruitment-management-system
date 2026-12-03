@@ -2,8 +2,14 @@ import axios from 'axios'
 
 const pendingGetRequests = new Map()
 
+const rawApiUrl = (import.meta.env.VITE_API_URL || '/api').trim().replace(/\/+$/, '')
+const apiBaseUrl =
+  rawApiUrl.startsWith('http') && !rawApiUrl.endsWith('/api')
+    ? `${rawApiUrl}/api`
+    : rawApiUrl
+
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || '/api',
+  baseURL: apiBaseUrl,
   withCredentials: true,
   timeout: 15000,
 })
