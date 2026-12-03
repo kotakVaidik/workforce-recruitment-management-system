@@ -155,7 +155,9 @@ export default function ChatPage({ currentUser, onUnreadChange }) {
   // Socket.IO connection
   useEffect(() => {
     const token = localStorage.getItem('rwm_token')
-    const socket = io({
+    const apiUrl = import.meta.env.VITE_API_URL || ''
+    const socketUrl = apiUrl.startsWith('http') ? new URL(apiUrl).origin : undefined
+    const socket = io(socketUrl, {
       auth: token ? { token } : undefined,
       withCredentials: true,
     })
